@@ -1,0 +1,68 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/*
+ * Smart Hostel — "Terminal minimal" design system.
+ * Phosphor-green console on near-black panels, IBM Plex Mono throughout.
+ * All colors are semantic tokens. Never hardcode colors in components.
+ */
+
+@theme inline {
+  --color-background: var(--ink);
+  --color-foreground: var(--phos);
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-phos: var(--phos);
+  --color-amber: var(--amber);
+  --color-cool: var(--cool);
+  --color-danger: var(--danger);
+  --color-mut: var(--mut);
+  --color-border: var(--line);
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+}
+
+:root {
+  --ink: #0b100e;
+  --panel: #101815;
+  --line: #1d2a25;
+  --phos: #5dff9e;
+  --amber: #ffb454;
+  --cool: #6bb8ff;
+  --danger: #ff7a6b;
+  --mut: #6f8078;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html,
+  body {
+    background-color: var(--ink);
+    color: var(--phos);
+    font-family: var(--font-mono);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@utility scan {
+  position: relative;
+}
+
+.scan::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 3px,
+    #ffffff05 3px 4px
+  );
+}
